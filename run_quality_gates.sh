@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # @brief   gen_um_test
-# @version 1.0.2
+# @version 1.0.3
 # @date    Sat Sep 05 08:02:00 2026
 # @company None, free software to use 2026
 # @author  Vladimir Roncevic <elektron.ronca@gmail.com>

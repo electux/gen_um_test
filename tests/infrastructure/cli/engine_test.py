@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_um_test is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,8 +24,9 @@ from __future__ import annotations
 from unittest import TestCase
 from unittest.mock import Mock
 
-from ats_utilities.exceptions import ATSRuntimeError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
 from ats_utilities.option.imanager import IOptionManager
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 from gen_um_test.infrastructure.cli.engine import CLI
 from gen_um_test.infrastructure.cli.setup.bundle import CLIBundle
@@ -67,7 +68,8 @@ class TestCLI(TestCase):
         '''
         service = DummyService()
         parser = Mock(spec=IOptionManager)
-        parser.parse_command.return_value = ('test_cmd', {'arg': 'val'})
+        parser.strategy = Mock(spec=IParserStrategy)
+        parser.strategy.parse_command.return_value = ('test_cmd', {'arg': 'val'})
 
         mock_def = Mock()
         mock_def.name = 'test_cmd'
@@ -91,7 +93,8 @@ class TestCLI(TestCase):
         '''
         service = DummyService()
         parser = Mock(spec=IOptionManager)
-        parser.parse_command.return_value = ('unknown_cmd', {})
+        parser.strategy = Mock(spec=IParserStrategy)
+        parser.strategy.parse_command.return_value = ('unknown_cmd', {})
 
         cli_bundle = CLIBundle(service=service, parser=parser, commands=[])
         cli = CLI(cli_bundle)
@@ -105,7 +108,8 @@ class TestCLI(TestCase):
         '''
         service = DummyService()
         parser = Mock(spec=IOptionManager)
-        parser.parse_command.side_effect = ATSRuntimeError('failed to parse')
+        parser.strategy = Mock(spec=IParserStrategy)
+        parser.strategy.parse_command.side_effect = ATSRuntimeError('failed to parse')
 
         cli_bundle = CLIBundle(service=service, parser=parser, commands=[])
         cli = CLI(cli_bundle)
