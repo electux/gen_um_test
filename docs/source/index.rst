@@ -32,8 +32,8 @@ other information that should be provided before the tool is installed.
 .. |github contributors| image:: https://img.shields.io/github/contributors/electux/gen_um_test.svg
    :target: https://github.com/electux/gen_um_test/graphs/contributors
 
-.. |documentation status| image:: https://readthedocs.org/projects/gen_um_test/badge/?version=latest
-   :target: https://gen_um_test.readthedocs.io/en/latest/?badge=latest
+.. |documentation status| image:: https://readthedocs.org/projects/gen-um-test/badge/?version=latest
+   :target: https://gen-um-test.readthedocs.io/en/latest/?badge=latest
 
 .. toctree::
    :maxdepth: 4
@@ -239,7 +239,7 @@ Running tool for generating individual components:
 
 More documentation and info at
 
-* `gen_um_test.readthedocs.io <https://gen_um_test.readthedocs.io>`_
+* `gen-um-test.readthedocs.io <https://gen-um-test.readthedocs.io>`_
 * `www.python.org <https://www.python.org/>`_
 
 👥 Contributing

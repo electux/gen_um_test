@@ -307,11 +307,11 @@ python3 main.py cmake --interface include/ISerialPort.h --output ./tests
 
 ### 📚 Docs
 
-[![Documentation Status](https://readthedocs.org/projects/gen_um_test/badge/?version=latest)](https://gen_um_test.readthedocs.io/en/latest/?badge=latest)
+[![Documentation Status](https://readthedocs.org/projects/gen-um-test/badge/?version=latest)](https://gen-um-test.readthedocs.io/en/latest/?badge=latest)
 
 More documentation and info at
 
-* [gen_um_test.readthedocs.io](https://gen_um_test.readthedocs.io)
+* [gen-um-test.readthedocs.io](https://gen-um-test.readthedocs.io)
 * [www.python.org](https://www.python.org/)
 
 ### 👥 Contributing
