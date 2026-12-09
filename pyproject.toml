@@ -1,3 +1,57 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_um_test"
+version = "1.0.3"
+description = "Python tool for generating Google C++ unit test mocks and test suites from interfaces"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "setup",
+    "python",
+    "gtest",
+    "gmock",
+    "c++",
+    "testing",
+    "mock",
+    "generator",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_um_test"
+Repository = "https://github.com/vroncevic/gen_um_test"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_um_test*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_um_test = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_um_test = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

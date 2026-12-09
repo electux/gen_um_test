@@ -1,0 +1,13 @@
+{
+    "templates": {
+        "source_dir": "templates",
+        "archive": "config/templates.tgz",
+        "files": {
+            "mock": "mock.template",
+            "fake": "fake.template",
+            "test": "test.template",
+            "cmake": "cmake.template",
+            "main": "main.template"
+        }
+    }
+}

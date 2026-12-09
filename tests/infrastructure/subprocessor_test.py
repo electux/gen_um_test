@@ -4,7 +4,7 @@
 Module
     subprocessor_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_um_test is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,8 @@ from os.path import exists, join
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from gen_um_test.core.model.test_suite_config import TestSuiteConfig
 from gen_um_test.infrastructure.generator.cmake_generator import CMakeGenerator

@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_um_test is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -20,6 +20,8 @@ Info
 '''
 
 from __future__ import annotations
+
+from os.path import abspath, dirname, join
 
 from ats_utilities.base.setup.bundle import BaseBundle
 from ats_utilities.base.setup.factory import BaseBundleFactory
@@ -48,10 +50,10 @@ from gen_um_test.setup.options import GenUmTestBundleOptions
 from gen_um_test.setup.registry import GenUmTestBundleRegistry
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_um_test'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_um_test'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_um_test/blob/dev/LICENSE'
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -70,7 +72,10 @@ class GenUmTestBundleFactory:
                 | get_version - Returns the factory version.
     '''
 
-    _info_file: str = 'gen_um_test/infrastructure/config/gen_um_test.cfg'
+    _info_file: str = join(
+        dirname(dirname(abspath(__file__))),
+        'infrastructure', 'config', 'gen_um_test.cfg'
+    )
 
     @classmethod
     def create_bundle(cls, options: GenUmTestBundleOptions | None = None) -> GenUmTestBundle:
@@ -106,22 +111,14 @@ class GenUmTestBundleFactory:
         )
 
         template_provider: TemplateProvider = TemplateProvider()
-        parser: CppParser = CppParser()
-        mock_gen: MockGenerator = MockGenerator(template_provider=template_provider)
-        fake_gen: FakeGenerator = FakeGenerator(template_provider=template_provider)
-        test_gen: TestGenerator = TestGenerator(template_provider=template_provider)
-        cmake_gen: CMakeGenerator = CMakeGenerator(template_provider=template_provider)
-        main_gen: MainGenerator = MainGenerator(template_provider=template_provider)
-        formatter: CodeFormatter = CodeFormatter()
-
         subprocessor: SubProcessor = SubProcessor(
-            parser=parser,
-            mock_gen=mock_gen,
-            test_gen=test_gen,
-            fake_gen=fake_gen,
-            cmake_gen=cmake_gen,
-            main_gen=main_gen,
-            formatter=formatter
+            parser=CppParser(),
+            mock_gen=MockGenerator(template_provider=template_provider),
+            test_gen=TestGenerator(template_provider=template_provider),
+            fake_gen=FakeGenerator(template_provider=template_provider),
+            cmake_gen=CMakeGenerator(template_provider=template_provider),
+            main_gen=MainGenerator(template_provider=template_provider),
+            formatter=CodeFormatter()
         )
 
         service: Service = Service(subprocessor=subprocessor)

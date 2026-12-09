@@ -4,7 +4,7 @@
 Module
     cpp_method.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_um_test is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,10 +24,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_um_test'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_um_test'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_um_test/blob/dev/LICENSE'
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -81,20 +81,21 @@ class CppMethod:
             Returns sensible default return value for stub/fake implementations.
         '''
         ret = self.return_type.strip()
-        if ret == 'void':
-            return ''
-        if ret == 'bool':
-            return 'true'
         int_types = (
             'int', 'short', 'long', 'long long', 'size_t', 'uint8_t',
             'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t'
         )
-        if ret in int_types:
-            return '0'
-        if ret in ('float', 'double'):
-            return '0.0'
-        if 'std::string' in ret:
-            return '""'
-        if '*' in ret:
-            return 'nullptr'
-        return '{}'
+        result = '{}'
+        if ret == 'void':
+            result = ''
+        elif ret == 'bool':
+            result = 'true'
+        elif ret in int_types:
+            result = '0'
+        elif ret in ('float', 'double'):
+            result = '0.0'
+        elif 'std::string' in ret:
+            result = '""'
+        elif '*' in ret:
+            result = 'nullptr'
+        return result
