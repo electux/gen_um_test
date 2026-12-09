@@ -126,7 +126,7 @@
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">ctx</span> <span class="o">=</span> <span class="n">ContextBundleFactory</span><span class="o">.</span><span class="n">create_bundle</span><span class="p">()</span>
-            <span class="n">opts</span> <span class="o">=</span> <span class="n">ConfigIOBundleOptions</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_scheme_file</span><span class="p">,</span> <span class="n">context_bundle</span><span class="o">=</span><span class="n">ctx</span><span class="p">)</span>
+            <span class="n">opts</span> <span class="o">=</span> <span class="n">ConfigIOBundleOptions</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_scheme_file</span><span class="p">,</span> <span class="n">context_bundle</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span> <span class="n">scheme</span><span class="o">=</span><span class="p">{})</span>
             <span class="n">bundle</span> <span class="o">=</span> <span class="n">ConfigIOBundleFactory</span><span class="o">.</span><span class="n">create_bundle</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
             <span class="n">loader</span> <span class="o">=</span> <span class="n">Loader</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_configuration</span><span class="p">()</span>
